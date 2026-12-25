@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   UserPlus,
 } from 'lucide-react';
+import { apiUrl } from '../api';
 
 interface LocationOption {
   id: string;
@@ -148,7 +149,7 @@ export const BankingPortal: React.FC = () => {
     setCaptchaLoading(true);
     setCaptchaAnswer('');
     try {
-      const res = await fetch('/api/portal/captcha');
+      const res = await fetch(apiUrl('/api/portal/captcha'));
       const data = await res.json();
       if (data.captchaId && data.question) {
         setCaptcha({ captchaId: data.captchaId, question: data.question });
@@ -195,7 +196,7 @@ export const BankingPortal: React.FC = () => {
     if (!feedback?.clientIp) return;
     setUnblockStatus(null);
     try {
-      const res = await fetch('/api/portal/request-unblock', {
+      const res = await fetch(apiUrl('/api/portal/request-unblock'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -217,7 +218,7 @@ export const BankingPortal: React.FC = () => {
     if (cooldown > 0 || submitting) return;
     setSubmitting(true);
     try {
-      const res = await fetch('/api/portal/login', {
+      const res = await fetch(apiUrl('/api/portal/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -321,7 +322,7 @@ export const BankingPortal: React.FC = () => {
     setSubmitting(true);
     setFeedback(null);
     try {
-      const res = await fetch('/api/portal/register', {
+      const res = await fetch(apiUrl('/api/portal/register'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -381,7 +382,7 @@ export const BankingPortal: React.FC = () => {
     setSubmitting(true);
     setFeedback(null);
     try {
-      const res = await fetch('/api/portal/forgot-password', {
+      const res = await fetch(apiUrl('/api/portal/forgot-password'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -433,7 +434,7 @@ export const BankingPortal: React.FC = () => {
   const handleExport = async (kind: 'statement' | 'bulk_ledger') => {
     if (!session) return;
     setExportStatus(null);
-    const res = await fetch('/api/portal/export', {
+    const res = await fetch(apiUrl('/api/portal/export'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -472,7 +473,7 @@ export const BankingPortal: React.FC = () => {
   const handleRestrictedAccess = async (targetResource: string) => {
     if (!session) return;
     setExportStatus(null);
-    const res = await fetch('/api/portal/access', {
+    const res = await fetch(apiUrl('/api/portal/access'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

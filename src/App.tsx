@@ -13,6 +13,7 @@ import {
   type InspectorTab,
 } from './components/AgentInspectorDrawer';
 import { BankingPortal } from './components/BankingPortal';
+import { apiUrl } from './api';
 import type {
   AgentSnapshot,
   ConsoleLogEntry,
@@ -39,7 +40,7 @@ function DashboardView() {
 
   const fetchStatus = useCallback(async () => {
     try {
-      const res = await fetch('/api/status');
+      const res = await fetch(apiUrl('/api/status'));
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as AgentSnapshot;
       setSnapshot(data);
@@ -59,7 +60,7 @@ function DashboardView() {
     if (!snapshot) return;
     const endpoint = snapshot.running ? '/api/agent/stop' : '/api/agent/start';
     try {
-      const res = await fetch(endpoint, { method: 'POST' });
+      const res = await fetch(apiUrl(endpoint), { method: 'POST' });
       if (res.ok) {
         const data = (await res.json()) as AgentSnapshot;
         setSnapshot(data);
@@ -70,17 +71,17 @@ function DashboardView() {
   };
 
   const handleStart = async () => {
-    const res = await fetch('/api/agent/start', { method: 'POST' });
+    const res = await fetch(apiUrl('/api/agent/start'), { method: 'POST' });
     if (res.ok) setSnapshot(await res.json());
   };
 
   const handleStop = async () => {
-    const res = await fetch('/api/agent/stop', { method: 'POST' });
+    const res = await fetch(apiUrl('/api/agent/stop'), { method: 'POST' });
     if (res.ok) setSnapshot(await res.json());
   };
 
   const handleReset = async () => {
-    const res = await fetch('/api/agent/reset', { method: 'POST' });
+    const res = await fetch(apiUrl('/api/agent/reset'), { method: 'POST' });
     if (res.ok) {
       const data = (await res.json()) as AgentSnapshot;
       setSnapshot(data);
@@ -91,7 +92,7 @@ function DashboardView() {
   const handleInjectScenario = async (scenario: ScenarioType) => {
     setIsInjecting(true);
     try {
-      const res = await fetch('/api/agent/inject', {
+      const res = await fetch(apiUrl('/api/agent/inject'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ scenario }),
@@ -110,7 +111,7 @@ function DashboardView() {
   };
 
   const handleUnblockIp = async (ip: string) => {
-    const res = await fetch(`/api/blocked/${encodeURIComponent(ip)}`, {
+    const res = await fetch(apiUrl(`/api/blocked/${encodeURIComponent(ip)}`), {
       method: 'DELETE',
     });
     if (res.ok) setSnapshot(await res.json());

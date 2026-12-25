@@ -20,6 +20,7 @@ import type {
   NetworkEvent,
   ScenarioType,
 } from '../types';
+import { apiUrl } from '../api';
 
 export type InspectorTab = 'controls' | 'events' | 'blocked' | 'kb';
 
@@ -91,7 +92,7 @@ export const AgentInspectorDrawer: React.FC<AgentInspectorDrawerProps> = ({
 
   const refreshAlerts = async () => {
     try {
-      const res = await fetch('/api/alerts/emails');
+      const res = await fetch(apiUrl('/api/alerts/emails'));
       if (!res.ok) return;
       const data = await res.json();
       setEmailAlerts(data.emails ?? []);
@@ -107,12 +108,12 @@ export const AgentInspectorDrawer: React.FC<AgentInspectorDrawerProps> = ({
   }, [open, activeTab, snapshot.blockedIps.length]);
 
   const approveRequest = async (id: string) => {
-    const res = await fetch(`/api/unblock-requests/${encodeURIComponent(id)}/approve`, { method: 'POST' });
+    const res = await fetch(apiUrl(`/api/unblock-requests/${encodeURIComponent(id)}/approve`), { method: 'POST' });
     if (res.ok) await refreshAlerts();
   };
 
   const dismissRequest = async (id: string) => {
-    const res = await fetch(`/api/unblock-requests/${encodeURIComponent(id)}/dismiss`, { method: 'POST' });
+    const res = await fetch(apiUrl(`/api/unblock-requests/${encodeURIComponent(id)}/dismiss`), { method: 'POST' });
     if (res.ok) await refreshAlerts();
   };
 
@@ -438,7 +439,7 @@ export const AgentInspectorDrawer: React.FC<AgentInspectorDrawerProps> = ({
                 </h3>
                 <div className="flex items-center gap-2">
                   <a
-                    href="/api/export?format=csv"
+                    href={apiUrl('/api/export?format=csv')}
                     download
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#00d9ff]/45 text-xs font-mono text-[#7ceeff] hover:text-white hover:bg-[#00d9ff]/15 transition-colors"
                   >
@@ -446,7 +447,7 @@ export const AgentInspectorDrawer: React.FC<AgentInspectorDrawerProps> = ({
                     CSV
                   </a>
                   <a
-                    href="/api/export?format=json"
+                    href={apiUrl('/api/export?format=json')}
                     download
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#00f59b]/45 text-xs font-mono text-[#66ffba] hover:text-white hover:bg-[#00f59b]/15 transition-colors"
                   >
