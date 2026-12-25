@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Rajdhani", "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.625rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.25rem;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 2.5rem;
+  --text-4xl: 2.75rem;
+  --text-4xl--line-height: 3rem;
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --text-xs: 1rem;
+    --text-xs--line-height: 1.375rem;
+    --text-sm: 1.125rem;
+    --text-sm--line-height: 1.625rem;
+    --text-base: 1.25rem;
+    --text-base--line-height: 1.75rem;
+    --text-lg: 1.375rem;
+    --text-lg--line-height: 1.875rem;
+    --text-xl: 1.75rem;
+    --text-xl--line-height: 2.25rem;
+    --text-2xl: 2rem;
+    --text-2xl--line-height: 2.5rem;
+    --text-3xl: 2.375rem;
+    --text-3xl--line-height: 2.75rem;
+    --text-4xl: 3rem;
+    --text-4xl--line-height: 3.25rem;
+  }
+}
+
+:root {
+  color-scheme: dark;
+  --ns-bg-deep: #010612;
+  --ns-panel-bg: rgba(3, 14, 34, 0.82);
+  --ns-cyan: #00d9ff;
+  --ns-blue: #1890ff;
+  --ns-green: #00f59b;
+  --ns-red: #ff3b5c;
+  --ns-amber: #ff9f1c;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: #010612;
+  font-family: var(--font-body);
+}
+
+/* Deep cyberpunk background atmosphere with subtle radial blooms */
+.cyber-bg {
+  background:
+    radial-gradient(ellipse 60% 45% at 32% 38%, rgba(0, 110, 220, 0.16), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 88% 82%, rgba(0, 210, 255, 0.18), transparent 72%),
+    radial-gradient(ellipse 35% 30% at 85% 22%, rgba(0, 120, 255, 0.12), transparent 70%),
+    linear-gradient(180deg, #020817 0%, #010612 52%, #02091b 100%);
+}
+
+/* Chamfered neon HUD panel geometry matching reference image */
+.hud-panel {
+  position: relative;
+  background: linear-gradient(160deg, rgba(4, 20, 48, 0.88) 0%, rgba(2, 11, 28, 0.92) 100%);
+  border: 1.5px solid rgba(0, 208, 255, 0.72);
+  border-radius: 10px;
+  box-shadow:
+    0 0 18px rgba(0, 195, 255, 0.22),
+    inset 0 0 28px rgba(0, 130, 225, 0.14);
+}
+
+.hud-panel-red {
+  position: relative;
+  background: linear-gradient(145deg, rgba(52, 8, 24, 0.82) 0%, rgba(20, 6, 18, 0.92) 100%);
+  border: 1.5px solid rgba(255, 59, 92, 0.82);
+  border-radius: 10px;
+  box-shadow:
+    0 0 18px rgba(255, 59, 92, 0.24),
+    inset 0 0 26px rgba(255, 45, 85, 0.16);
+}
+
+.hud-panel-green {
+  position: relative;
+  background: linear-gradient(145deg, rgba(5, 42, 34, 0.84) 0%, rgba(3, 18, 22, 0.92) 100%);
+  border: 1.5px solid rgba(0, 245, 155, 0.78);
+  border-radius: 10px;
+  box-shadow:
+    0 0 18px rgba(0, 245, 155, 0.22),
+    inset 0 0 26px rgba(0, 225, 140, 0.14);
+}
+
+.hud-panel-blue {
+  position: relative;
+  background: linear-gradient(145deg, rgba(6, 28, 62, 0.86) 0%, rgba(3, 13, 34, 0.94) 100%);
+  border: 1.5px solid rgba(0, 195, 255, 0.78);
+  border-radius: 10px;
+  box-shadow:
+    0 0 18px rgba(0, 185, 255, 0.24),
+    inset 0 0 26px rgba(0, 145, 255, 0.15);
+}
+
+.glow-text-cyan {
+  text-shadow: 0 0 14px rgba(0, 217, 255, 0.65);
+}
+
+.glow-text-green {
+  text-shadow: 0 0 12px rgba(0, 255, 136, 0.7);
+}
+
+/* Smooth GPU-composited animations */
+@keyframes arcDash {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hotspotPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+@keyframes ringSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.arc-animated {
+  stroke-dasharray: 14 8;
+  animation: arcDash 4.2s linear infinite;
+}
+
+.shield-spin-slow {
+  transform-origin: 150px 150px;
+  animation: ringSpinSlow 28s linear infinite;
+}
+
+.shield-spin-reverse {
+  transform-origin: 150px 150px;
+  animation: ringSpinReverse 20s linear infinite;
+}
+
+.console-scan-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.console-scan-segment {
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek dark scrollbar for console & inspector drawer */
+.cyber-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.cyber-scroll::-webkit-scrollbar-track {
+  background: rgba(2, 12, 28, 0.6);
+}
+
+.cyber-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 200, 255, 0.35);
+  border-radius: 999px;
+}
+
+.cyber-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 217, 255, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-animated,
+  .shield-spin-slow,
+  .shield-spin-reverse {
+    animation: none;
+  }
+}

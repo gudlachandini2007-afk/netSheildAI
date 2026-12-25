@@ -1,0 +1,6 @@
+{
+  "name": "NetShield AI",
+  "description": "Autonomous intelligent agent for simulated cybersecurity threat detection, logical reasoning, and automated defensive response.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

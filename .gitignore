@@ -1,0 +1,19 @@
+node_modules/
+dist/
+build/
+coverage/
+.DS_Store
+*.log
+
+.env*
+!.env.example
+.vercel/
+.aistudio/
+
+# Runtime data may contain local users, events, and alerts.
+data/*.json
+python_backend/*.db
+python_backend/events_log.json
+
+__pycache__/
+*.py[cod]
